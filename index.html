@@ -3,384 +3,238 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>TazeKöfte Express — Çiğ Köfteci Firması</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<title>YeşilBite Çiğ Köfte — Taze, Sağlıklı, Lezzetli</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#8a1a00;--accent:#ff8f00;--font:'Oswald',sans-serif;}
+:root{--green:#1db954;--lime:#a8e063;--orange:#ff6b2b;--bg:#0a1a0a;--bg2:#0f2010;--card:#162916;--white:#f0fff0;}
 *{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{background:var(--bg);color:#f0f0f0;font-family:var(--font);overflow-x:hidden;padding-bottom:72px;}
+body{background:var(--bg);color:var(--white);font-family:'Poppins',sans-serif;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,26,10,.96);padding:0 5%;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--green);}
+.logo{font-size:22px;font-weight:900;color:#fff;}
+.logo span{color:var(--green);}
+nav ul{list-style:none;display:flex;gap:28px;}
+nav a{color:rgba(240,255,240,.55);text-decoration:none;font-size:13px;font-weight:600;transition:color .2s;}
+nav a:hover{color:var(--green);}
+.nav-btn{background:var(--green);color:#000;padding:9px 22px;font-weight:800;font-size:13px;text-decoration:none;border-radius:50px;transition:opacity .2s;}
+.nav-btn:hover{opacity:.85;}
 
-/* NAV */
-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(0,0,0,0.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.08);padding:16px 6%;display:flex;align-items:center;justify-content:space-between;transition:.3s;}
-.logo{font-size:22px;font-weight:800;color:#fff;letter-spacing:-0.02em;}.logo span{color:var(--accent);}
-nav ul{list-style:none;display:flex;gap:32px;}.nav-link{color:rgba(255,255,255,0.7);text-decoration:none;font-size:14px;font-weight:500;transition:color .2s;}.nav-link:hover{color:var(--accent);}
-.nav-cta{background:var(--accent);color:#000;padding:9px 22px;border-radius:50px;font-weight:700;font-size:13px;text-decoration:none;transition:opacity .2s;}.nav-cta:hover{opacity:.85;}
+.hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1400&q=80') center/cover;}
+.hero-ov{position:absolute;inset:0;background:linear-gradient(135deg,rgba(10,26,10,.97) 0%,rgba(10,26,10,.85) 55%,rgba(10,26,10,.3) 100%);}
+.blob{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(29,185,84,.12) 0%,transparent 70%);right:10%;top:50%;transform:translateY(-50%);}
+.hero-content{position:relative;z-index:2;padding:0 5%;max-width:600px;}
+.fresh-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(29,185,84,.15);border:1px solid var(--green);color:var(--green);padding:7px 16px;border-radius:50px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;}
+.leaf{width:10px;height:10px;background:var(--green);border-radius:50% 0;transform:rotate(45deg);}
+h1{font-size:clamp(3rem,7vw,5.5rem);font-weight:900;line-height:.95;color:#fff;margin-bottom:16px;letter-spacing:-.03em;}
+h1 .g{color:var(--green);}
+h1 .o{color:var(--orange);}
+.hero-p{font-size:15px;color:rgba(240,255,240,.6);line-height:1.7;max-width:440px;margin-bottom:28px;font-weight:300;}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;}
+.htag{background:rgba(29,185,84,.12);border:1px solid rgba(29,185,84,.25);color:var(--lime);padding:5px 14px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:.05em;}
+.btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-g{background:var(--green);color:#000;padding:14px 32px;font-weight:800;font-size:14px;text-decoration:none;border-radius:50px;transition:all .2s;}
+.btn-g:hover{background:var(--lime);}
+.btn-o{background:var(--orange);color:#fff;padding:14px 32px;font-weight:800;font-size:14px;text-decoration:none;border-radius:50px;transition:opacity .2s;}
+.btn-o:hover{opacity:.85;}
 
-/* HERO */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:0 6%;}
-.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1200&q=80') center/cover no-repeat;}
-.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 100%);}
-.hero-content{position:relative;z-index:2;max-width:680px;animation:heroIn .8s ease both;}
-@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
-.eyebrow{font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:20px;display:flex;align-items:center;gap:10px;}
-.eyebrow::before{content:'';width:30px;height:2px;background:var(--accent);}
-h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:24px;color:#fff;}
-h1 em{font-style:italic;color:var(--accent);}
-.hero-sub{font-size:17px;color:rgba(255,255,255,0.75);line-height:1.7;margin-bottom:36px;max-width:520px;}
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
-.btn-primary{background:var(--accent);color:#000;padding:15px 32px;border-radius:50px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(0,0,0,.2);}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3);}
-.btn-outline{border:2px solid rgba(255,255,255,.4);color:#fff;padding:13px 28px;border-radius:50px;font-weight:600;font-size:15px;text-decoration:none;transition:border-color .2s,color .2s;}
-.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.flavors{padding:80px 5%;background:var(--bg2);}
+.sec-tag{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--green);background:rgba(29,185,84,.1);display:inline-block;padding:5px 14px;border-radius:50px;margin-bottom:14px;}
+.sec-h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:900;color:#fff;margin-bottom:40px;letter-spacing:-.02em;}
+.flavor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.flavor-card{background:var(--card);border-radius:20px;padding:28px 20px;text-align:center;transition:transform .3s,box-shadow .3s;}
+.flavor-card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(29,185,84,.15);}
+.flavor-icon{font-size:3rem;margin-bottom:12px;}
+.flavor-name{font-size:16px;font-weight:700;color:#fff;margin-bottom:6px;}
+.flavor-level{font-size:12px;font-weight:600;color:var(--green);}
+.heat-bar{height:4px;background:rgba(255,255,255,.1);border-radius:2px;margin-top:8px;overflow:hidden;}
+.heat-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--green),var(--orange));}
 
-/* STATS */
-.stats{background:var(--accent);padding:60px 6%;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
-@media(max-width:768px){.stats{grid-template-columns:repeat(2,1fr);padding:40px 5%;}}
-.stat-item{padding:16px;}
-.stat-num{font-size:clamp(2rem,5vw,3rem);font-weight:800;color:#000;line-height:1;margin-bottom:8px;}
-.stat-lbl{font-size:12px;color:rgba(0,0,0,.7);font-weight:600;text-transform:uppercase;letter-spacing:.06em;}
+.how{padding:80px 5%;}
+.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px;position:relative;}
+.how-steps::before{content:'';position:absolute;top:30px;left:15%;right:15%;height:2px;background:linear-gradient(90deg,var(--green),var(--orange));z-index:0;}
+.step{text-align:center;position:relative;z-index:1;}
+.step-circle{width:60px;height:60px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-weight:900;font-size:20px;color:#000;}
+.step h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:6px;}
+.step p{font-size:12px;color:rgba(240,255,240,.5);line-height:1.6;}
 
-/* SERVICES */
-.services{padding:90px 6%;background:color-mix(in srgb,var(--bg) 80%,#111);}
-.section-header{text-align:center;margin-bottom:60px;}
-.section-eyebrow{font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
-.section-title{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800;color:#fff;}
-.grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
-.card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:32px 24px;transition:border-color .25s,transform .25s;}
-.card:hover{border-color:var(--accent);transform:translateY(-4px);}
-.card-icon{font-size:28px;color:var(--accent);margin-bottom:16px;}
-.card h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:10px;}
-.card p{font-size:14px;color:rgba(255,255,255,.65);line-height:1.65;}
+.stats{background:var(--green);padding:60px 5%;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.si{padding:20px;border-right:2px solid rgba(0,0,0,.1);}
+.si:last-child{border:none;}
+.sn{font-size:3.5rem;font-weight:900;color:#000;line-height:1;}
+.sl{font-size:12px;font-weight:700;color:rgba(0,0,0,.6);text-transform:uppercase;letter-spacing:.1em;margin-top:6px;}
 
-/* REVIEWS */
-.reviews{padding:90px 6%;background:var(--bg);}
-.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto;}
-@media(max-width:900px){.reviews-grid{grid-template-columns:1fr;}}
-.review-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:28px 24px;}
-.review-stars{font-size:18px;color:#f59e0b;margin-bottom:14px;}
-.review-text{font-size:14.5px;line-height:1.7;color:rgba(255,255,255,.8);font-style:italic;margin-bottom:16px;}
-.review-author{font-size:13px;font-weight:700;color:var(--accent);}
+.reviews{padding:80px 5%;background:var(--bg2);}
+.r-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;}
+.r-card{background:var(--card);border-radius:16px;padding:24px;border:1px solid rgba(29,185,84,.1);}
+.r-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
+.r-av{width:38px;height:38px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:900;color:#000;font-size:15px;}
+.r-nm{font-size:14px;font-weight:700;color:#fff;}
+.r-stars{color:var(--lime);font-size:12px;}
+.r-text{font-size:13px;color:rgba(240,255,240,.6);line-height:1.7;}
 
-/* FAQ */
-.faq-section{padding:90px 6%;max-width:800px;margin:0 auto;}
-.faq-item{border-bottom:1px solid rgba(255,255,255,.1);overflow:hidden;}
-.faq-q{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:15.5px;font-weight:600;color:#fff;cursor:pointer;text-align:left;gap:12px;-webkit-tap-highlight-color:transparent;font-family:var(--font);}
-.faq-q svg{flex-shrink:0;transition:transform .25s;color:var(--accent);}
-.faq-q.open svg{transform:rotate(180deg);}
-.faq-a{font-size:14.5px;color:rgba(255,255,255,.6);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
-.faq-a.open{max-height:200px;padding-bottom:18px;}
+.faq{padding:80px 5%;}
+.faq-wrap{max-width:760px;margin:40px auto 0;}
+.fi{border-bottom:1px solid rgba(29,185,84,.12);}
+.fq{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:15px;font-weight:700;color:#fff;cursor:pointer;font-family:'Poppins',sans-serif;text-align:left;gap:12px;}
+.fq .ico{width:26px;height:26px;border-radius:50%;border:2px solid var(--green);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:18px;transition:all .2s;flex-shrink:0;}
+.fq.open .ico{background:var(--green);color:#000;transform:rotate(45deg);}
+.fa{font-size:14px;color:rgba(240,255,240,.5);line-height:1.75;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;}
+.fa.open{max-height:160px;padding-bottom:16px;}
 
-/* CTA */
-.cta{background:var(--accent);padding:90px 6%;text-align:center;}
-.cta-title{font-size:clamp(1.5rem,4.5vw,2.4rem);font-weight:800;color:#000;margin-bottom:16px;}
-.cta-desc{font-size:16px;color:rgba(0,0,0,.7);margin-bottom:32px;max-width:540px;margin-left:auto;margin-right:auto;line-height:1.6;}
-.cta-btn{display:inline-block;background:#000;color:var(--accent);font-weight:800;font-size:15px;padding:16px 38px;border-radius:50px;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(0,0,0,.2);}
-.cta-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.3);}
+.cta{background:linear-gradient(135deg,var(--bg2) 0%,rgba(29,185,84,.08) 100%);padding:80px 5%;text-align:center;}
+.cta h2{font-size:clamp(2rem,4.5vw,3.5rem);font-weight:900;color:#fff;letter-spacing:-.02em;margin-bottom:10px;}
+.cta h2 span{color:var(--green);}
+.cta p{color:rgba(240,255,240,.55);font-size:15px;margin-bottom:28px;}
+.btn-cta{background:var(--green);color:#000;padding:15px 44px;font-weight:900;font-size:16px;text-decoration:none;border-radius:50px;transition:all .2s;}
+.btn-cta:hover{background:var(--lime);}
 
-/* FOOTER */
-footer{background:#000;padding:40px 6%;text-align:center;border-top:1px solid rgba(255,255,255,.07);}
-.footer-logo{font-size:20px;font-weight:800;color:#fff;margin-bottom:10px;}.footer-logo span{color:var(--accent);}
-footer p{font-size:13px;color:rgba(255,255,255,.35);}
+.contact{padding:80px 5%;}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:960px;margin:40px auto 0;}
+.ci h3{font-size:18px;font-weight:800;color:var(--green);margin-bottom:20px;}
+.ci p{font-size:14px;color:rgba(240,255,240,.5);line-height:2.2;font-weight:300;}
+.ci strong{color:var(--white);}
+input,textarea{width:100%;background:var(--card);border:1px solid rgba(29,185,84,.15);border-radius:12px;color:#fff;padding:14px;font-family:'Poppins',sans-serif;font-size:14px;margin-bottom:12px;outline:none;transition:border-color .2s;}
+input:focus,textarea:focus{border-color:var(--green);}
+textarea{height:90px;resize:vertical;}
+button[type=submit]{width:100%;background:var(--green);color:#000;border:none;border-radius:12px;padding:14px;font-family:'Poppins',sans-serif;font-weight:800;font-size:15px;cursor:pointer;transition:background .2s;}
+button[type=submit]:hover{background:var(--lime);}
 
-/* ANIMATIONS */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s;}
+footer{background:#050d05;padding:24px 5%;display:flex;justify-content:space-between;align-items:center;border-top:2px solid var(--green);}
+.fl{font-size:20px;font-weight:900;color:#fff;}
+.fl span{color:var(--green);}
+footer p{font-size:12px;color:rgba(240,255,240,.3);}
+
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s,transform .6s;}
 .reveal.visible{opacity:1;transform:none;}
-
-/* CONTACT */
-#iletisim{padding:90px 6%;background:color-mix(in srgb,var(--bg) 90%,#111);}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:900px;margin:0 auto;}
-@media(max-width:768px){.contact-grid{grid-template-columns:1fr;}}
-.contact-info h3{font-size:20px;font-weight:700;color:#fff;margin-bottom:20px;}
-.contact-info p{color:rgba(255,255,255,.65);line-height:1.8;margin-bottom:12px;font-size:15px;}
-.contact-info strong{color:var(--accent);}
-.contact-form input,.contact-form textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:14px 16px;color:#fff;font-size:15px;font-family:var(--font);margin-bottom:14px;outline:none;transition:border-color .2s;}
-.contact-form input:focus,.contact-form textarea:focus{border-color:var(--accent);}
-.contact-form textarea{height:120px;resize:vertical;}
-.contact-form button{width:100%;background:var(--accent);color:#000;border:none;padding:15px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;font-family:var(--font);transition:opacity .2s;}.contact-form button:hover{opacity:.85;}
-</style>
-
-<style>
-@media(max-width:768px){
-  .menu-btn,.hamburger,.nav-toggle,nav button{display:none!important;visibility:hidden!important;}
-  nav ul,nav>ul{display:none!important;}
-  nav,#nav{padding:10px 5%!important;min-height:unset!important;height:auto!important;}
-  body{padding-bottom:72px!important;}
-  h1{font-size:clamp(1.7rem,7.5vw,3rem)!important;line-height:1.15!important;}
-  h2{font-size:clamp(1.3rem,6vw,2rem)!important;}
-  section{padding:56px 5%!important;}
-  [class*="grid"]{grid-template-columns:1fr!important;}
-  input,textarea,select{font-size:16px!important;}
-  img{max-width:100%;height:auto;}
-}
-@media(min-width:769px){.mobile-bottom-nav{display:none!important;}}
-nav.mobile-bottom-nav,.mobile-bottom-nav{
-  top:auto!important;bottom:0!important;left:0!important;right:0!important;
-  position:fixed!important;height:64px!important;z-index:99999!important;
-  padding:0 2px!important;border-bottom:none!important;
-  border-top:1px solid rgba(255,255,255,0.1)!important;
-  background:rgba(8,8,8,0.97)!important;backdrop-filter:blur(20px)!important;
-  -webkit-backdrop-filter:blur(20px)!important;
-  box-shadow:0 -6px 28px rgba(0,0,0,0.45)!important;
-}
-@media(max-width:768px){.mobile-bottom-nav{display:flex!important;align-items:stretch!important;justify-content:space-around!important;}}
-.mob-nav-item{flex:1!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;text-decoration:none!important;color:rgba(255,255,255,0.42)!important;font-size:9px!important;font-weight:700!important;letter-spacing:0.05em!important;text-transform:uppercase!important;transition:color .18s!important;padding:6px 2px!important;position:relative!important;-webkit-tap-highlight-color:transparent!important;}
-.mob-nav-item.active{color:#fff!important;}
-.mob-nav-item svg{width:22px!important;height:22px!important;stroke:currentColor!important;fill:none!important;stroke-width:1.7!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
-.mob-nav-item.active::after{content:'';position:absolute;bottom:5px;width:18px;height:2.5px;border-radius:2px;background:currentColor;}
+@media(max-width:768px){.flavor-grid,.how-steps,.stats,.r-grid,.cg{grid-template-columns:repeat(2,1fr)!important;}.how-steps::before{display:none;}body{padding-bottom:60px;}nav ul,.nav-btn{display:none;}}
+.mnav{display:none;position:fixed;bottom:0;left:0;right:0;height:60px;background:rgba(10,26,10,.97);border-top:2px solid var(--green);z-index:9999;align-items:stretch;justify-content:space-around;}
+@media(max-width:768px){.mnav{display:flex!important;}}
+.mi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:rgba(240,255,240,.35);font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;-webkit-tap-highlight-color:transparent;transition:color .2s;}
+.mi.active,.mi:hover{color:var(--green);}
+.mi svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;}
 </style>
 </head>
 <body>
-
-<nav id="nav">
-  <div class="logo">TazeKöfte<span>.</span></div>
-  <ul>
-    <li><a href="#hizmetler" class="nav-link">Hizmetler</a></li>
-    <li><a href="#yorumlar" class="nav-link">Yorumlar</a></li>
-    <li><a href="#sss" class="nav-link">SSS</a></li>
-    <li><a href="#iletisim" class="nav-link">İletişim</a></li>
-  </ul>
-  <a href="#iletisim" class="nav-cta">İletişim</a>
+<nav>
+  <div class="logo">Yeşil<span>Bite</span></div>
+  <ul><li><a href="#flavors">Çeşitler</a></li><li><a href="#how">Nasıl?</a></li><li><a href="#reviews">Yorum</a></li><li><a href="#contact">İletişim</a></li></ul>
+  <a href="#contact" class="nav-btn">Sipariş 🌿</a>
 </nav>
 
-<header class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-overlay"></div>
+<section class="hero">
+  <div class="hero-bg"></div><div class="hero-ov"></div><div class="blob"></div>
   <div class="hero-content">
-    <div class="eyebrow">Çiğ Köfte</div>
-    <h1>TazeKöfte Express ile <em>fark yaratın.</em></h1>
-    <p class="hero-sub">Taze, acı ve sağlıklı çiğ köfte. Her gün taze yapım.</p>
-    <div class="hero-btns">
-      <a href="#iletisim" class="btn-primary">Hemen Sipariş</a>
-      <a href="#hizmetler" class="btn-outline">Hizmetlerimiz</a>
+    <div class="fresh-badge"><div class="leaf"></div>Her Gün Taze Hazırlanır</div>
+    <h1>Sağlıklı<br><span class="g">Lezzet</span><br><span class="o">Kapında.</span></h1>
+    <p class="hero-p">Baharatlı, taze, doyurucu. Çiğ köfte severlerin yeni favorisi. %100 vegan, katkısız malzeme.</p>
+    <div class="hero-tags">
+      <span class="htag">🌿 Vegan</span>
+      <span class="htag">🚫 Katkısız</span>
+      <span class="htag">⚡ Hızlı</span>
+      <span class="htag">💚 Glutensiz</span>
+    </div>
+    <div class="btns">
+      <a href="#flavors" class="btn-g">Çeşitleri Gör 🌶</a>
+      <a href="#contact" class="btn-o">Sipariş Ver</a>
     </div>
   </div>
-</header>
-
-<section class="stats">
-
-        <div class="stat-item reveal">
-          <div class="stat-num">500+</div>
-          <div class="stat-lbl">Günlük Porsiyon</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-num">6</div>
-          <div class="stat-lbl">Yıllık Lezzet</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-num">3</div>
-          <div class="stat-lbl">Şube</div>
-        </div>
-        <div class="stat-item reveal">
-          <div class="stat-num">4.8</div>
-          <div class="stat-lbl">Müşteri Puanı</div>
-        </div>
 </section>
 
-<section class="services" id="hizmetler">
-  <div class="section-header">
-    <div class="section-eyebrow">Hizmetlerimiz</div>
-    <h2 class="section-title">Size Neler Sunuyoruz?</h2>
-  </div>
-  <div class="grid-4">
-
-        <div class="card reveal">
-          <div class="card-icon">◆</div>
-          <h3>Klasik Çiğ Köfte</h3>
-          <p>Geleneksel tarif, taze baharatlarla günlük yapım.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">◆</div>
-          <h3>Acı Seçenekler</h3>
-          <p>Az acı, orta acı ve çok acı seçenekleri.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">◆</div>
-          <h3>Dürüm & Tabak</h3>
-          <p>Marul, nar ekşisi ve limonla servis.</p>
-        </div>
-        <div class="card reveal">
-          <div class="card-icon">◆</div>
-          <h3>Toplu Sipariş</h3>
-          <p>Etkinlik ve toplu sipariş için özel fiyat.</p>
-        </div>
+<section class="flavors" id="flavors">
+  <div class="sec-tag">Çeşitlerimiz</div>
+  <h2 class="sec-h2">Her Damağa Uygun<br>Bir Köfte</h2>
+  <div class="flavor-grid reveal">
+    <div class="flavor-card"><div class="flavor-icon">🟢</div><div class="flavor-name">Az Acılı</div><div class="flavor-level">Hafif Ateş</div><div class="heat-bar"><div class="heat-fill" style="width:25%"></div></div></div>
+    <div class="flavor-card"><div class="flavor-icon">🟡</div><div class="flavor-name">Orta Acılı</div><div class="flavor-level">Dengeli Lezzet</div><div class="heat-bar"><div class="heat-fill" style="width:50%"></div></div></div>
+    <div class="flavor-card"><div class="flavor-icon">🔴</div><div class="flavor-name">Acılı</div><div class="flavor-level">Gerçek Ateş</div><div class="heat-bar"><div class="heat-fill" style="width:80%"></div></div></div>
+    <div class="flavor-card"><div class="flavor-icon">🌶️</div><div class="flavor-name">Ekstra Acılı</div><div class="flavor-level">Cesurlar İçin</div><div class="heat-bar"><div class="heat-fill" style="width:100%"></div></div></div>
   </div>
 </section>
 
-<section class="reviews" id="yorumlar">
-  <div class="section-header">
-    <div class="section-eyebrow">Müşteri Yorumları</div>
-    <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
-  </div>
-  <div class="reviews-grid">
-
-        <div class="review-card reveal">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"En iyi çiğ köfteyi burada yedim. Taze ve lezzetli!"</p>
-          <div class="review-author">— Mert A.</div>
-        </div>
-        <div class="review-card reveal">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Acısı gerçekten acı. Baharatları dengeli ve nefis."</p>
-          <div class="review-author">— Sena K.</div>
-        </div>
-        <div class="review-card reveal">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">"Dürümlar çok dolu ve taze. Fiyat da gayet uygun."</p>
-          <div class="review-author">— Onur M.</div>
-        </div>
+<section class="how" id="how">
+  <div class="sec-tag">Nasıl Hazırlanır?</div>
+  <h2 class="sec-h2">4 Adımda Taze Lezzet</h2>
+  <div class="how-steps reveal">
+    <div class="step"><div class="step-circle">1</div><h3>Taze Malzeme</h3><p>Her sabah taze ince bulgur ve doğal baharatlar</p></div>
+    <div class="step"><div class="step-circle">2</div><h3>El Yapımı</h3><p>Ustalık gerektiren özel yoğurma tekniği</p></div>
+    <div class="step"><div class="step-circle">3</div><h3>Lezzet Kontrolü</h3><p>Her parti tat testi ile onaylanır</p></div>
+    <div class="step"><div class="step-circle">4</div><h3>Servis</h3><p>Taze limon, nar ekşisi ve yeşillikle</p></div>
   </div>
 </section>
 
-<section class="faq-section" id="sss">
-  <div class="section-header">
-    <div class="section-eyebrow">Sık Sorulan Sorular</div>
-    <h2 class="section-title">Merak Ettikleriniz</h2>
-  </div>
+<div class="stats">
+  <div class="si reveal"><div class="sn" data-target="15">0</div><div class="sl">Yıllık Deneyim</div></div>
+  <div class="si reveal"><div class="sn" data-target="4">0</div><div class="sl">Acı Seviyesi</div></div>
+  <div class="si reveal"><div class="sn" data-target="100">0</div><div class="sl">% Vegan</div></div>
+  <div class="si reveal"><div class="sn" data-target="1000">0</div><div class="sl">Günlük Porsiyon</div></div>
+</div>
 
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span>Gluten içeriyor mu?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a">Bulgurun yapısında gluten bulunmaktadır. Çölyak hastaları dikkat etmelidir.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span>Kaç saat taze kalır?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a">Günlük yapılan çiğ köfte aynı gün içinde tüketilmelidir.</div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q" onclick="toggleFaq(this)">
-            <span>Toplu sipariş alıyor musunuz?</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="6 9 12 15 18 9"/></svg>
-          </button>
-          <div class="faq-a">Etkinlik ve büyük siparişler için önceden iletişime geçin.</div>
-        </div>
+<section class="reviews" id="reviews">
+  <div class="sec-tag">Yorumlar</div>
+  <h2 class="sec-h2 reveal">Müşteriler Ne Dedi?</h2>
+  <div class="r-grid">
+    <div class="r-card reveal"><div class="r-top"><div class="r-av">A</div><div><div class="r-nm">Aslı B.</div><div class="r-stars">★★★★★</div></div></div><p class="r-text">"Acılı çeşidi daha önce hiç bu kadar lezzetli yememiştim. Limonuyla harika oluyor."</p></div>
+    <div class="r-card reveal"><div class="r-top"><div class="r-av">K</div><div><div class="r-nm">Kaan M.</div><div class="r-stars">★★★★★</div></div></div><p class="r-text">"Vegan olarak her yerde sıkıntı yaşıyorum ama burası tam bir cennet. Hep gelirim."</p></div>
+    <div class="r-card reveal"><div class="r-top"><div class="r-av">E</div><div><div class="r-nm">Elif S.</div><div class="r-stars">★★★★★</div></div></div><p class="r-text">"Ekstra acılı cesaret isteyen bir şey ama bir kere deneyince bırakamıyorsunuz!"</p></div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="sec-tag">SSS</div>
+  <h2 class="sec-h2 reveal">Merak Ettikleriniz</h2>
+  <div class="faq-wrap">
+    <div class="fi"><button class="fq" onclick="faq(this)"><span>Ürünler gerçekten vegan mı?</span><div class="ico">+</div></button><div class="fa">Evet, tüm çeşitlerimiz %100 bitkisel malzemelerden üretilmektedir. Hayvansal hiçbir ürün kullanmıyoruz.</div></div>
+    <div class="fi"><button class="fq" onclick="faq(this)"><span>Paket servis var mı?</span><div class="ico">+</div></button><div class="fa">Evet, Yemeksepeti ve Getir üzerinden sipariş verebilirsiniz. Kendi mağazamızdan da paket servis yapıyoruz.</div></div>
+    <div class="fi"><button class="fq" onclick="faq(this)"><span>Toplu sipariş alıyor musunuz?</span><div class="ico">+</div></button><div class="fa">50 porsiyon ve üzeri toplu siparişlerde %10 indirim uyguluyoruz. Önceden bildirim yapılması gerekmektedir.</div></div>
+  </div>
 </section>
 
 <section class="cta">
-  <h2 class="cta-title">Taze Çiğ Köfte Sipariş Et</h2>
-  <p class="cta-desc">Taze, acı ve sağlıklı çiğ köfte. Her gün taze yapım.</p>
-  <a href="#iletisim" class="cta-btn">Hemen Sipariş</a>
+  <h2>Bugün <span>Sağlıklı</span> Ye!</h2>
+  <p>Doğal, vegan, doyurucu. Şimdi sipariş ver, 30 dakikada kapında.</p>
+  <a href="#contact" class="btn-cta">Sipariş Ver 🌿</a>
 </section>
 
-<section id="iletisim">
-  <div class="section-header">
-    <div class="section-eyebrow">İletişim</div>
-    <h2 class="section-title">Bizimle İletişime Geçin</h2>
-  </div>
-  <div class="contact-grid">
-    <div class="contact-info reveal">
-      <h3>Bilgilerimiz</h3>
-      <p><strong>Firma:</strong> TazeKöfte Express</p>
-      <p><strong>Sektör:</strong> Çiğ Köfte</p>
-      <p><strong>Telefon:</strong> 0850 XXX XX XX</p>
-      <p><strong>E-posta:</strong> info@cigkofte.com</p>
-      <p><strong>Adres:</strong> İstanbul, Türkiye</p>
-    </div>
-    <div class="contact-form reveal">
-      <input type="text" placeholder="Adınız Soyadınız">
-      <input type="tel" placeholder="Telefon Numaranız">
-      <input type="email" placeholder="E-posta Adresiniz">
-      <textarea placeholder="Mesajınız..."></textarea>
-      <button type="submit">Gönder →</button>
+<section class="contact" id="contact">
+  <div class="sec-tag" style="display:block;text-align:center;margin-bottom:14px">İletişim</div>
+  <h2 class="sec-h2" style="text-align:center">Bize Ulaşın</h2>
+  <div class="cg">
+    <div class="ci reveal"><h3>Bilgilerimiz</h3><p><strong>Adres:</strong> Bağcılar, İstanbul<br><strong>Tel:</strong> 0212 XXX XX XX<br><strong>Açılış:</strong> 10:00 — 22:00<br><strong>Online:</strong> Yemeksepeti / Getir</p></div>
+    <div class="reveal">
+      <input type="text" placeholder="Adınız">
+      <input type="tel" placeholder="Telefon">
+      <textarea placeholder="Sipariş detayı veya mesajınız..."></textarea>
+      <button type="submit">Sipariş / Mesaj Gönder 🌶</button>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="footer-logo">TazeKöfte<span>.</span></div>
-  <p>© 2026 TazeKöfte Express. Tüm hakları saklıdır.</p>
+  <div class="fl">Yeşil<span>Bite</span></div>
+  <p>© 2026 YeşilBite. Tüm hakları saklıdır.</p>
 </footer>
 
-<nav class="mobile-bottom-nav" id="mbn">
-  <a href="#hizmetler" class="mob-nav-item active"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span>Hizmetler</span></a>
-  <a href="#yorumlar" class="mob-nav-item"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span>Yorumlar</span></a>
-  <a href="#sss" class="mob-nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg><span>SSS</span></a>
-  <a href="#iletisim" class="mob-nav-item"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.05 2.18 2 2 0 012.04 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg><span>İletişim</span></a>
+<nav class="mnav">
+  <a href="#flavors" class="mi active"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20"/><path d="M12 8v4l3 3"/></svg>Çeşit</a>
+  <a href="#how" class="mi"><svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>Nasıl</a>
+  <a href="#reviews" class="mi"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>Yorum</a>
+  <a href="#contact" class="mi"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.8 19.8 0 01-8.63-3.07"/></svg>İletişim</a>
 </nav>
 
 <script>
-// Scroll reveal
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
-}, {threshold:0.12});
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-
-// Nav scroll
-const nav = document.getElementById('nav');
-window.addEventListener('scroll', () => { nav.style.background = scrollY > 60 ? 'rgba(0,0,0,0.98)' : 'rgba(0,0,0,0.92)'; }, {passive:true});
-
-// Mobile nav active
-(function(){
-  const items = document.querySelectorAll('.mob-nav-item');
-  const secs = [];
-  items.forEach(item => {
-    const h = item.getAttribute('href');
-    if(h && h.startsWith('#') && h.length > 1) {
-      const el = document.querySelector(h);
-      if(el) secs.push({item, el});
-    }
-    item.addEventListener('click', () => {
-      items.forEach(i => i.classList.remove('active'));
-      item.classList.add('active');
-    });
-  });
-  if(secs.length) window.addEventListener('scroll', () => {
-    const sy = window.pageYOffset + 120;
-    let cur = secs[0];
-    secs.forEach(s => { if(s.el.offsetTop <= sy) cur = s; });
-    items.forEach(i => i.classList.remove('active'));
-    cur.item.classList.add('active');
-  }, {passive:true});
-})();
-
-// FAQ
-function toggleFaq(btn) {
-  const a = btn.parentElement.querySelector('.faq-a');
-  const open = btn.classList.contains('open');
-  document.querySelectorAll('.faq-q.open').forEach(b => {
-    b.classList.remove('open');
-    b.parentElement.querySelector('.faq-a').classList.remove('open');
-  });
-  if(!open) { btn.classList.add('open'); a.classList.add('open'); }
-}
-
-// Stats count-up
-(function(){
-  const stats = document.querySelectorAll('.stat-num');
-  let done = false;
-  const obs = new IntersectionObserver(entries => {
-    if(done) return;
-    entries.forEach(e => {
-      if(e.isIntersecting) {
-        done = true;
-        stats.forEach(el => {
-          const t = el.textContent;
-          const n = parseFloat(t.replace(/[^0-9.]/g,''));
-          const suf = t.replace(/[0-9.]/g,'');
-          if(isNaN(n)) return;
-          let start = null;
-          const step = ts => {
-            if(!start) start = ts;
-            const p = Math.min((ts-start)/1400,1);
-            const e2 = 1-Math.pow(1-p,3);
-            el.textContent = Math.round(e2*n*10)/10 + suf;
-            if(p<1) requestAnimationFrame(step);
-          };
-          requestAnimationFrame(step);
-        });
-        obs.disconnect();
-      }
-    });
-  }, {threshold:0.3});
-  const s = document.querySelector('.stats');
-  if(s) obs.observe(s);
-})();
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+const o2=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){
+  document.querySelectorAll('[data-target]').forEach(el=>{const t=+el.dataset.target;let s=null;
+    const step=ts=>{if(!s)s=ts;const p=Math.min((ts-s)/1200,1),v=Math.round((1-Math.pow(1-p,3))*t);
+    el.textContent=v;if(p<1)requestAnimationFrame(step);};requestAnimationFrame(step);});
+  o2.disconnect();}})},{threshold:.4});
+const sb=document.querySelector('.stats');if(sb)o2.observe(sb);
+document.querySelectorAll('.mi').forEach(m=>{m.addEventListener('click',()=>{document.querySelectorAll('.mi').forEach(x=>x.classList.remove('active'));m.classList.add('active');});});
+function faq(b){const a=b.nextElementSibling,o=b.classList.contains('open');
+  document.querySelectorAll('.fq.open').forEach(x=>{x.classList.remove('open');x.nextElementSibling.classList.remove('open');});
+  if(!o){b.classList.add('open');a.classList.add('open');}}
 </script>
 </body>
 </html>
